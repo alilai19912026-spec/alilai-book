@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>熟客成長紀錄本｜艾利萊</title>
+<meta name="theme-color" content="#f6efe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="艾利萊集章本">
+<style>
+  html,body{margin:0;height:100%;background:#f6efe0}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  #msg{position:fixed;inset:0;display:grid;place-items:center;color:#1f3a2e;font-family:serif}
+</style>
+</head>
+<body>
+<div id="msg">載入中…</div>
+<script>
+  // ↓↓↓ 貼上 Apps Script「部署作業」的網頁應用程式網址（結尾 /exec）
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyELW_fXiSLBaFNms-d6qDg_5x2fMjiI4T5q3v88SY_3Xt7KuDo9ekkwI9wZlY93A3T/exec';
+
+  var KEY = 'alilai_token';
+  function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function set(v){ try{ localStorage.setItem(KEY, v); }catch(e){} }
+
+  // 把這頁的參數（s=每日碼、e=活動碼、ref=推薦人、t=找回連結、admin=櫃檯）原樣轉給 Apps Script
+  var q = new URLSearchParams(location.search);
+  if (q.get('t')) set(q.get('t'));
+  if (!q.get('t') && !q.get('admin') && get()) q.set('t', get());
+
+  var f = document.createElement('iframe');
+  f.src = GAS_URL + (q.toString() ? '?' + q.toString() : '');
+  f.allow = 'clipboard-write';
+  f.onload = function(){ document.getElementById('msg').remove(); };
+  document.body.appendChild(f);
+
+  // 本子建立後，iframe 會把 token 傳回來存在這個網域（iPhone 換分頁、加到主畫面都記得）
+  window.addEventListener('message', function (ev) {
+    var host = ''; try { host = new URL(ev.origin).hostname; } catch (e) {}
+    if (!/\.googleusercontent\.com$/.test(host)) return;
+    if (ev.data && typeof ev.data.alilaiToken === 'string' && /^[a-f0-9]{32}$/.test(ev.data.alilaiToken)) set(ev.data.alilaiToken);
+  });
+
+  // 拿掉網址上的一次性參數，避免重新整理又蓋一次章、或把找回連結分享出去
+  if (location.search && !q.get('admin')) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
