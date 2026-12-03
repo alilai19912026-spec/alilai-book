@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>晴日時光膠囊｜艾利萊</title>
+<meta name="theme-color" content="#d8bd8c">
+<style>
+  html,body{margin:0;height:100%;background:#d8bd8c}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  #msg{position:fixed;inset:0;display:grid;place-items:center;color:#1f3a2e;font-family:serif}
+</style>
+</head>
+<body>
+<div id="msg">載入中…</div>
+<script>
+  // ↓↓↓ 貼上「時光膠囊」Apps Script 的網頁應用程式網址（結尾 /exec）
+  //     注意：這是時光膠囊的網址，不是集章本的
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxPdxF4y5KiFnyioroNAHHPYPPO4WbkWpEgmHwTVyUHEWeE7mUKqCdVvEf76WX412h0PQ/exec';
+
+  // 這頁只給客人用，不轉任何參數（店家後台的 ?owner= 不要經過這裡）
+  var f = document.createElement('iframe');
+  f.src = GAS_URL;
+  f.onload = function(){ var m = document.getElementById('msg'); if (m) m.remove(); };
+  document.body.appendChild(f);
+  if (location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
